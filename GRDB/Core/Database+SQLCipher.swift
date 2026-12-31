@@ -236,7 +236,7 @@ extension Database {
             execute: {
                 // Remove all database objects, one after the other
                 try inTransaction {
-                    let sql = "SELECT type, name FROM sqlite_master WHERE name NOT LIKE 'sqlite_%'"
+                    let sql = "SELECT type, name FROM sqlite_master WHERE lower(name) NOT LIKE 'sqlite!_%' ESCAPE '!'"
                     while let row = try Row.fetchOne(self, sql: sql) {
                         let type: String = row["type"]
                         let name: String = row["name"]
